@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>التصويت للمرشحين</title>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(135deg, #f5af19, #f12711);
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 40px;
+      margin-bottom: 30px;
+    }
+
+    .candidate {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 20px;
+      margin: 15px auto;
+      max-width: 400px;
+      font-size: 24px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .candidate:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .votes {
+      font-weight: bold;
+      font-size: 28px;
+      margin-top: 10px;
+      color: #ffffcc;
+    }
+
+    .thanks {
+      font-size: 28px;
+      color: #fff;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>صوّت لمرشحك من أبناء سيدي غازي</h1>
+
+  <div class="candidate" onclick="vote('taha')">
+    طه حسين قناوي
+    <div class="votes" id="votes-taha">0 صوت</div>
+  </div>
+
+  <div class="candidate" onclick="vote('khamees')">
+    خميس جمعه الخولي
+    <div class="votes" id="votes-khamees">0 صوت</div>
+  </div>
+
+  <div class="candidate" onclick="vote('ramadan')">
+    رمضان عياد المغازي
+    <div class="votes" id="votes-ramadan">0 صوت</div>
+  </div>
+
+  <div class="thanks" id="thanks"></div>
+
+  <script>
+    let votes = {
+      taha: 0,
+      khamees: 0,
+      ramadan: 0
+    };
+
+    let voted = false;
+
+    function vote(candidate) {
+      if (voted) {
+        alert("لقد قمت بالتصويت بالفعل!");
+        return;
+      }
+
+      votes[candidate]++;
+      voted = true;
+      updateVotes();
+
+      document.getElementById("thanks").innerText = "✅ شكرًا لمشاركتك!";
+    }
+
+    function updateVotes() {
+      document.getElementById("votes-taha").innerText = votes.taha + " صوت";
+      document.getElementById("votes-khamees").innerText = votes.khamees + " صوت";
+      document.getElementById("votes-ramadan").innerText = votes.ramadan + " صوت";
+    }
+  </script>
+
+</body>
+</html>
